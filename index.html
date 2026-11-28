@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHINICHI｜TAKADA ムービーカメラマン</title>
+  <meta name="description" content="三重県鈴鹿市のムービーカメラマン・高田真一。お店のPR動画、バンド・ライブ映像の撮影・制作。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7fafc;
+      --bg-soft: #e8f1f4;
+      --ink: #1c2a32;
+      --ink-muted: #5a6b75;
+      --accent: #0d7a8c;
+      --accent-deep: #095e6c;
+      --accent-soft: #d4eef2;
+      --line-green: #06c755;
+      --line-green-deep: #05a847;
+      --surface: #ffffff;
+      --hero-overlay: linear-gradient(
+        165deg,
+        rgba(28, 42, 50, 0.15) 0%,
+        rgba(28, 42, 50, 0.45) 55%,
+        rgba(28, 42, 50, 0.72) 100%
+      );
+      --font-display: "Zen Kaku Gothic New", sans-serif;
+      --font-body: "M PLUS Rounded 1c", sans-serif;
+      --space: clamp(1.25rem, 4vw, 2rem);
+      --max: 720px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 120% 80% at 10% -10%, #d4eef2 0%, transparent 55%),
+        radial-gradient(ellipse 90% 60% at 100% 20%, #f0e6d8 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      background-attachment: fixed;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 46%;
+      transform: scale(1.06);
+      animation: hero-ken 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes hero-ken {
+      from { transform: scale(1.06) translate3d(0, 0, 0); }
+      to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: var(--space);
+      padding-bottom: clamp(2.5rem, 8vh, 4rem);
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.75rem, 11vw, 4.25rem);
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 4.2vw, 1.45rem);
+      letter-spacing: 0.04em;
+      margin-top: 1rem;
+      max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+
+    .hero-headline span {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    .hero-lead span {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .hero-lead {
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 100%;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+    }
+
+    @keyframes rise-in {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-line {
+      background: var(--line-green);
+      color: #fff;
+    }
+
+    .btn-line:hover {
+      background: var(--line-green-deep);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-deep);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      z-index: 1;
+      width: 22px;
+      height: 34px;
+      margin-left: -11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 12px;
+      opacity: 0;
+      animation: rise-in 0.8s ease 1.2s forwards;
+    }
+
+    .scroll-hint::after {
+      content: "";
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 3px;
+      height: 7px;
+      margin-left: -1.5px;
+      background: #fff;
+      border-radius: 2px;
+      animation: scroll-dot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes scroll-dot {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    /* ===== Sections ===== */
+    .section {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(3.5rem, 10vw, 5.5rem) var(--space);
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(1.65rem, 6vw, 2.1rem);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin-top: 0.4rem;
+    }
+
+    .section-lead {
+      margin-top: 0.75rem;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      max-width: 28em;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Works ===== */
+    .works-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .works-tab {
+      flex: 1;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .works-tab[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .works-panel[hidden] {
+      display: none;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .work-item {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      border-radius: 4px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .work-item:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .work-thumb {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--accent-soft);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-item:hover .work-thumb img,
+    .work-item:focus-visible .work-thumb img {
+      transform: scale(1.05);
+    }
+
+    .work-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      background: rgba(28, 42, 50, 0.72);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .work-item:hover .work-play {
+      transform: scale(1.08);
+      background: var(--accent);
+    }
+
+    .work-play svg {
+      width: 14px;
+      height: 14px;
+      margin-left: 2px;
+      fill: #fff;
+    }
+
+    .work-meta {
+      padding: 0.65rem 0.1rem 0.25rem;
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+
+    .work-note {
+      margin-top: 0.15rem;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Profile ===== */
+    .profile {
+      background:
+        linear-gradient(135deg, rgba(13, 122, 140, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.55));
+    }
+
+    .profile .section {
+      padding-top: clamp(3rem, 8vw, 4.5rem);
+      padding-bottom: clamp(3rem, 8vw, 4.5rem);
+    }
+
+    .profile-body {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: 1rem;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .profile-body p {
+      max-width: 34em;
+    }
+
+    .profile-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .profile-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .profile-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    /* ===== Contact ===== */
+    .contact-box {
+      margin-top: 1.75rem;
+      padding: 1.5rem 0 0;
+      border-top: 1px solid rgba(28, 42, 50, 0.1);
+    }
+
+    .contact-actions {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .contact-actions .btn {
+      width: 100%;
+    }
+
+    .contact-sub {
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .contact-sub a {
+      color: var(--accent-deep);
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 2rem var(--space) 2.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Modal ===== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(12, 18, 22, 0.82);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: min(100%, 860px);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .modal-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -2.75rem;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-caption {
+      margin-top: 0.75rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 639px) {
+      .hero-media img {
+        object-position: 46% 40%;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .works-grid {
+        gap: 1rem;
+      }
+
+      .contact-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contact-actions .btn-line {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-media img,
+      .scroll-hint::after,
+      .brand,
+      .hero-headline,
+      .hero-lead,
+      .hero-actions,
+      .scroll-hint {
+        animation: none !important;
+      }
+      .brand,
+      .hero-headline,
+      .hero-lead,
+      .hero-actions,
+      .scroll-hint,
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <img
+        src="hero.jpg"
+        alt=""
+        width="1616"
+        height="1080"
+      />
+    </div>
+    <div class="hero-inner">
+      <p class="brand">SHINICHI TAKADA</p>
+      <h1 class="hero-headline"><span>PR動画、MV映像、</span><span>音源レコーディングまで対応可能</span></h1>
+      <p class="hero-lead"><span>三重・鈴鹿を拠点に、PR動画からMV映像、</span><span>音源レコーディングまで。</span><br>まずは気軽にご相談ください。</p>
+      <div class="hero-actions">
+        <a class="btn btn-line" href="https://line.me/ti/p/f7Tna6q0Wm" target="_blank" rel="noopener noreferrer">LINEで相談する</a>
+        <a class="btn btn-ghost" href="#works">作品を見る</a>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="section" id="works" aria-labelledby="works-title">
+      <p class="section-label reveal">Works</p>
+      <h2 class="section-title reveal" id="works-title">作品</h2>
+      <p class="section-lead reveal">タップすると動画が再生されます。</p>
+
+      <div class="works-tabs reveal" role="tablist" aria-label="作品ジャンル">
+        <button class="works-tab" role="tab" id="tab-shop" aria-controls="panel-shop" aria-selected="true" type="button">お店のPR</button>
+        <button class="works-tab" role="tab" id="tab-band" aria-controls="panel-band" aria-selected="false" type="button">バンド／ライブ</button>
+      </div>
+
+      <div class="works-panel" role="tabpanel" id="panel-shop" aria-labelledby="tab-shop">
+        <div class="works-grid">
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="BEzbC1Wg8GE"
+            data-title="エテプロホーム様"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/BEzbC1Wg8GE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">エテプロホーム様</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="F3WR1yiyTdI"
+            data-title="つなぐ芽様"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/F3WR1yiyTdI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">つなぐ芽様</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="YycaJlFdKdQ"
+            data-title="有限会社ヤマコウ様"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/YycaJlFdKdQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">有限会社ヤマコウ様</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="YCr_DPPbwZo"
+            data-title="MEIGETSU様"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/YCr_DPPbwZo/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">MEIGETSU様</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="works-panel" role="tabpanel" id="panel-band" aria-labelledby="tab-band" hidden>
+        <div class="works-grid">
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="FF-h-De1u0g"
+            data-title="MOFF - Night amusement park【Official Music Video】"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/FF-h-De1u0g/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">MOFF - Night amusement park【Official Music Video】</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="umhpC1WxH6U"
+            data-title="DECOYS 1st full album「ALTERNATIVE」ｍ.03 収録「Encourage」"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/umhpC1WxH6U/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">DECOYS 1st full album「ALTERNATIVE」ｍ.03 収録「Encourage」</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="SIBaqV9vWe8"
+            data-title="そのままそのまま - ひらく"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/SIBaqV9vWe8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">そのままそのまま - ひらく</p>
+            </div>
+          </button>
+          <button
+            class="work-item reveal"
+            type="button"
+            data-youtube="vh6FQl8ObD8"
+            data-title="山川　拳 / 津軽じょんから節　Yamakawa Gen / Tsugaru jonkara-bushi"
+          >
+            <div class="work-thumb">
+              <img src="https://img.youtube.com/vi/vh6FQl8ObD8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
+            </div>
+            <span class="work-play" aria-hidden="true">
+              <svg viewBox="0 0 12 14" aria-hidden="true"><polygon points="0,0 12,7 0,14" /></svg>
+            </span>
+            <div class="work-meta">
+              <p class="work-title">山川　拳 / 津軽じょんから節　Yamakawa Gen / Tsugaru jonkara-bushi</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="profile">
+      <section class="section" id="about" aria-labelledby="about-title">
+        <p class="section-label reveal">Profile</p>
+        <h2 class="section-title reveal" id="about-title">プロフィール</h2>
+        <div class="profile-body">
+          <p class="reveal">三重県鈴鹿市を拠点に活動するムービーカメラマンです。お店の魅力が伝わるPR映像と、バンドやライブの熱量が残る映像づくりを得意としています。</p>
+          <p class="reveal">現場で培った撮影と音の感覚を、個人の映像制作にも活かしています。</p>
+          <ul class="profile-list reveal">
+            <li>拠点：三重県鈴鹿市（近隣エリア対応可）</li>
+            <li>得意：お店のPR動画／音楽MV制作／バンドレコーディング</li>
+            <li>相談：企画の段階からお気軽にどうぞ</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="section-title reveal" id="contact-title">お問い合わせ</h2>
+      <p class="section-lead reveal">撮影のご相談・お見積りはLINEが一番スムーズです。まずは用途や希望日だけでも大丈夫です。</p>
+      <div class="contact-box reveal">
+        <div class="contact-actions">
+          <a class="btn btn-line" href="https://line.me/ti/p/f7Tna6q0Wm" target="_blank" rel="noopener noreferrer">LINEで相談する</a>
+          <a class="btn btn-accent" href="mailto:shin1ex.tk@gmail.com">メールで送る</a>
+        </div>
+        <div class="contact-sub">
+          <p>メール：<a href="mailto:shin1ex.tk@gmail.com">shin1ex.tk@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> 高田真一</p>
+  </footer>
+
+  <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-caption" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" aria-label="閉じる">&times;</button>
+      <div class="modal-frame">
+        <iframe
+          id="modal-iframe"
+          title="作品動画"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="modal-caption" id="modal-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      /* Tabs */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".works-tab"));
+      var panels = {
+        "tab-shop": document.getElementById("panel-shop"),
+        "tab-band": document.getElementById("panel-band"),
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          Object.keys(panels).forEach(function (id) {
+            var panel = panels[id];
+            var selected = id === tab.id;
+            panel.hidden = !selected;
+            if (selected) {
+              panel.querySelectorAll(".reveal").forEach(function (el) {
+                el.classList.add("is-visible");
+              });
+            }
+          });
+        });
+      });
+
+      /* Scroll reveal */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        revealEls.forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      /* Video modal */
+      var modal = document.getElementById("video-modal");
+      var iframe = document.getElementById("modal-iframe");
+      var caption = document.getElementById("modal-caption");
+      var closeBtn = modal.querySelector(".modal-close");
+      var lastFocus = null;
+
+      function openModal(youtubeId, title) {
+        lastFocus = document.activeElement;
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0";
+        caption.textContent = title || "";
+        modal.hidden = false;
+        requestAnimationFrame(function () {
+          modal.classList.add("is-open");
+        });
+        document.body.classList.add("modal-open");
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+        window.setTimeout(function () {
+          iframe.src = "";
+          modal.hidden = true;
+          if (lastFocus && typeof lastFocus.focus === "function") {
+            lastFocus.focus();
+          }
+        }, 280);
+      }
+
+      document.querySelectorAll(".work-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openModal(btn.getAttribute("data-youtube"), btn.getAttribute("data-title"));
+        });
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
